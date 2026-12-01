@@ -26,8 +26,8 @@ public class Relaxation{
         //Task1
         //
         double[][] mag = Task1.sobelEdgeMag(image);
-        double[][] magMap = util.rescale(mag);
-        util.writeSaveMap(magMap, "sobelMag.pgm");
+        double[][] magMap = Util.rescale(mag);
+        Util.writeSaveMap(magMap, "sobelMag.pgm");
 
         //
         //Task2
@@ -41,12 +41,21 @@ public class Relaxation{
                 directionMap[x][y] = directionMap[x][y] *255 / (2 * Math.PI); //
             }
         }
-        util.writeSaveMap(directionMap, "sobelDir.pgm");
+        Util.writeSaveMap(directionMap, "sobelDir.pgm");
 
         //
         //Task3
         //
-
+        int brSizes = 5;
+        int brAngles = 16;
+        int[][][][] compactBrushes = Task3.makeBrushes(Task3.readBrush(brCompact), brSizes, brAngles); 
+        int[][][][] elongatedBrushes = Task3.makeBrushes(Task3.readBrush(brElong), brSizes, brAngles); 
+        for (int s=0; s<brSizes; s++){
+            for(int a=0; a<brAngles; a++)
+            {
+                Task3.saveBrush(elongatedBrushes[s][a], "brush-"+s+"-"+a+".pgm");
+            }
+        }
         //
         //Task4
         //
