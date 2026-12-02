@@ -43,17 +43,18 @@ public class Relaxation{
         }
         Util.writeSaveMap(directionMap, "sobelDir.pgm");
 
+
         //
         //Task3
         //
         int brSizes = 5;
         int brAngles = 16;
         int[][][][] compactBrushes = Task3.makeBrushes(Task3.readBrush(brCompact), brSizes, brAngles); 
-        int[][][][] elongatedBrushes = Task3.makeBrushes(Task3.readBrush(brElong), brSizes, brAngles); 
+        int[][][][] elongBrushes = Task3.makeBrushes(Task3.readBrush(brElong), brSizes, brAngles); 
         for (int s=0; s<brSizes; s++){
             for(int a=0; a<brAngles; a++)
             {
-                Task3.saveBrush(elongatedBrushes[s][a], "brush-"+s+"-"+a+".pgm");
+                Task3.saveBrush(elongBrushes[s][a], "brush-"+s+"-"+a+".pgm");
             }
         }
 
@@ -73,6 +74,8 @@ public class Relaxation{
         System.out.println("result.ppm: "+paintNumber+" strokes");
         painting.WritePPM("result.ppm");
 
+
+    
         //
         //Task5
         //
@@ -84,6 +87,22 @@ public class Relaxation{
         //
         //Task6
         //
+        int[][] smoothArea= Task6.selectArea(diffOfGaussianThreshold,  0);
+        int[][] detailArea= Task6.selectArea(diffOfGaussianThreshold,  255);
+        ImagePPM improved = new ImagePPM(255, image.width, image.height); //new black background
+        Image[] compactLayers = Task4.makeLayers(brSizes, image.width, image.height);
+        Image[] elongLayers = Task4.makeLayers(brSizes, image.width, image.height);
+
+        //pass 1 - compact brush in smooth areas (at given density).
+        int compactNum = Task4.paint(image, improved, compactBrushes, magMap, angle, density, compactLayers, rand, smoothArea);
+        //pass 2 -elongated brush in detailed areas, on top. (at twice the density)
+        int elongNum = Task4.paint(image, improved, elongBrushes, magMap, angle, 2 * density, elongLayers, rand, detailArea);
+        System.out.println("result-improved.ppm: " +compactNum+" compact and " +elongNum+" elongated strokes");
+        improved.WritePPM("result-improved.ppm");
+        Task6.saveLayers(compactLayers, "compact");
+        Task6.saveLayers(elongLayers, "elongated");
+
+
 
         //
         //Task7

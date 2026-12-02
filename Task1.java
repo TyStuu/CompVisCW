@@ -121,20 +121,20 @@ public class Task1{
         for (x=0; x<nWidth; x++){ //
             for (y=0; y<nHeight; y++) 
             {
-                u = (x+0.5) * width/nWidth - 0.5; //
+                u = (x+0.5) * width/nWidth- 0.5; //
                 v = (y+0.5) * height/nHeight- 0.5;
                 
                 if (u < 0){
                     u=0;
                 }
-                if (u> width-1){
-                    u = width- 1;
+                if (u>width-1){
+                    u=width-1;
                 }
                 if (v < 0){
                     v=0;
                 }
-                if (v> height-1){
-                    v = height- 1;
+                if (v>height-1){
+                    v=height-1;
                 }
 
                 x0 = (int)u;
