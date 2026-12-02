@@ -76,6 +76,10 @@ public class Relaxation{
         //
         //Task5
         //
+        double[][] diffOfGaussainMap = Util.rescale(Task5.diffOfGaussian(grayscale));
+        Util.writeSaveMap(diffOfGaussainMap, "DoG.pgm");
+        double[][] diffOfGaussianThreshold = Task5.threshold(diffOfGaussainMap, 64);
+        Util.writeSaveMap(diffOfGaussianThreshold, "DoGthresh.pgm");
 
         //
         //Task6
