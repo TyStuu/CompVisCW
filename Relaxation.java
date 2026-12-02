@@ -56,9 +56,22 @@ public class Relaxation{
                 Task3.saveBrush(elongatedBrushes[s][a], "brush-"+s+"-"+a+".pgm");
             }
         }
+
         //
         //Task4
         //
+        Random rand = new Random(0); //seeded painting
+        int[][] wholeCanvas = new int[image.width][image.height]; //allowing whole image to painted
+        for (int x = 0; x<image.width; x++){
+            for (int y = 0; y<image.height; y++){
+                wholeCanvas[x][y] = 1;
+            }
+        }
+        ImagePPM painting = new ImagePPM(255, image.width, image.height); //white background intially
+        Image[] paintLayers = Task4.makeLayers(brSizes, image.width, image.height);
+        int paintNumber = Task4.paint(image, painting, compactBrushes, magMap, angle, density, paintLayers, rand, wholeCanvas);
+        System.out.println("result.ppm: "+paintNumber+" strokes");
+        painting.WritePPM("result.ppm");
 
         //
         //Task5
