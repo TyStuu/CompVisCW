@@ -1,3 +1,6 @@
+import java.io.*;
+import java.util.*; 
+
 public class Task5{
     //absolute difference of gausians; avg of |G(s) - G(2s)| for s=1,2,4,8
 
@@ -36,16 +39,17 @@ public class Task5{
     }
 
 
-    //
+    //gaussian wights out to 3 sigma
+    //scaled sum to 1
     public static double[] gaussian(double sigma)
     {
         int k;
-        int r = (int)Math.ceil(3 * sigma); //
+        int r = (int)Math.ceil(3 * sigma);
         double sum = 0;
         double[] weights = new double[2*r +1];
 
         for (k=-r; k<=r; k++){
-            weights[k+r] = Math.exp(-(k*k) / (2 * sigma*sigma)); //
+            weights[k+r] = Math.exp(-(k*k) / (2 * sigma*sigma)); //e^( -k^2 /2sigma^2)
             sum += weights[k+r];
         }
         for (k=0; k<weights.length;k++){

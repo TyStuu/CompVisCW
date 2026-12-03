@@ -1,3 +1,6 @@
+import java.io.*;
+import java.util.*; 
+
 public class Task3{
     public static int[][] readBrush(String brName)
     {
@@ -16,7 +19,7 @@ public class Task3{
         for (x=0; x<width; x++){
             for (y=0; y<height; y++)
             {
-                if (brush.pixels[x][y] < 128){ // 
+                if (brush.pixels[x][y] < 128){ // dark pixels are brush
                    brMask[x][y] = 1;
                 }
             }
@@ -37,7 +40,7 @@ public class Task3{
             scaled = scale(brMask, n);
             for (a=0; a<angles; a++)
             {
-                brushes[s][a] = rotate(scaled, a*2 * Math.PI / angles); //
+                brushes[s][a] = rotate(scaled, a*2 * Math.PI / angles); //a * 22.5 deg
             }
         }
         return brushes;
@@ -54,7 +57,7 @@ public class Task3{
             for (y=0; y<n; y++)
             {
                 //source pixel whose area contains this pixel's centre
-                //
+    
                 scaleResult[x][y] =brMask[(int)((x+0.5) * w/ n)][(int)((y+0.5) * w / n)];
             }
         }
@@ -83,7 +86,7 @@ public class Task3{
             {
                 xs = (int)Math.round(cIn+(x-cOut) * cosA+(y-cOut) * sinA);
                 ys = (int)Math.round(cIn-(x-cOut) * sinA+(y-cOut) * cosA);
-                if (xs>=0 && xs<n && ys>=0 && ys<n){ //
+                if (xs>=0 && xs<n && ys>=0 && ys<n){ //anything outside source stays background
                     rotResult[x][y] =brMask[xs][ys];
                 }
 

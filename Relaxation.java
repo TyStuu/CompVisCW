@@ -68,7 +68,7 @@ public class Relaxation{
                 wholeCanvas[x][y] = 1;
             }
         }
-        ImagePPM painting = new ImagePPM(255, image.width, image.height); //white background intially
+        ImagePPM painting = new ImagePPM(255, image.width, image.height); //black background intially
         Image[] paintLayers = Task4.makeLayers(brSizes, image.width, image.height);
         int paintNumber = Task4.paint(image, painting, compactBrushes, magMap, angle, density, paintLayers, rand, wholeCanvas);
         System.out.println("result.ppm: "+paintNumber+" strokes");
@@ -107,5 +107,9 @@ public class Relaxation{
         //
         //Task7
         //
+        int brWidth = Task3.readBrush(brElong).length; //width of the original elongated brush
+                                                       // sets the curved stroke thickness
+        ImagePPM extendedImage = Task7.extended(image,  magMap, angle, compactBrushes, elongBrushes, smoothArea, detailArea, density, brWidth);
+        extendedImage.WritePPM("result-extended.ppm");
     }
 }

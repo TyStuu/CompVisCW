@@ -1,4 +1,6 @@
 import java.util.Random;
+import java.io.*;
+import java.util.*; 
 
 public class Task4{
     //Starts painting by largest brush first
@@ -41,9 +43,9 @@ public class Task4{
     //running paint strokes at 90 degrees to the edge direction. 
     public static int paintSize(double edgeMag, int sizes)
     {
-        int s = (int)(edgeMag * sizes / 256); //
+        int s = (int)(edgeMag * sizes / 256); //equal bands of 0-255
         if (s>sizes-1){
-            s = sizes-1; //
+            s = sizes-1;
         }
         return s;
     }
@@ -55,7 +57,7 @@ public class Task4{
             direction += 2*Math.PI;
         }
         
-        return (int)Math.round( direction * angles / (2 * Math.PI)) % angles; //
+        return (int)Math.round( direction * angles / (2 * Math.PI)) % angles; // nearest of the angles (16 wraps to 0)
     }
 
     public static boolean layPaint(ImagePPM image, ImagePPM baselayer, int[][] brush,
@@ -76,7 +78,7 @@ public class Task4{
             {
                 px =x + bx -half;
                 py =y + by -half;
-                if (brush[bx][by]==1 && px>=0 && px<image.width && py>=0 && py<image.height){
+                if (brush[bx][by]==1 && px>=0 && px<image.width && py>=0 && py<image.height){ //bresh pixel inside image
                     for (c=0; c<3; c++){
                         sum[c] += image.pixels[c][px][py];
                     }
@@ -93,7 +95,7 @@ public class Task4{
 
         //absolute rgb difference from the input, before and after stroke of paint, used to decide wether it is
         // 'worth' laying the paint
-        //Worthiness measured by
+        //Worthiness measured by rgb difference to input image
         for (bx=0; bx<m; bx++){
             for (by=0; by<m; by++)
             {

@@ -1,3 +1,6 @@
+import java.io.*;
+import java.util.*; 
+
 public class Task6{
     //1 where thresholded diff of gaussian=value (0=smooth areas, 255=detailed areas), 0 elsewhere
     //used as the  'allowed' positions for one of the two painting passes

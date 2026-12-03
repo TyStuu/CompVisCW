@@ -23,7 +23,7 @@ public class Task2{
         int x, y, xx, yy, px ,py;
         int width = g.length;
         int height = g[0].length;
-        int halfL = kernel.length / 2; //
+        int halfL = kernel.length / 2; //kernel center offset
         double sum;
         double[][] convResult = new double[width][height];
         
@@ -32,7 +32,7 @@ public class Task2{
             {
                 sum=0;
                 for (xx=0; xx<kernel.length; xx++){
-                    for (yy=0; yy<kernel.length; yy++){ //
+                    for (yy=0; yy<kernel.length; yy++){ 
                         px = x + xx - halfL;
                         py = y + yy - halfL;
                         if (px<0){
@@ -62,8 +62,7 @@ public class Task2{
         int x, y;
         int width = g.length;
         int height = g[0].length;
-        double[][] boxF = new double[5][5]; //
-        //
+        double[][] boxF = new double[5][5]; 
         double[][] kernelX = new double[][] {{1,0,-1},{2,0,-2},{1,0,-1}};
         double[][] kernelY = new double[][] {{1,2,1},{0,0,0},{-1,-2,-1}};
         double[][] smooth, gx, gy;
@@ -85,7 +84,7 @@ public class Task2{
         for (x=0; x<width; x++){
             for (y=0; y<height; y++)
             {
-                angleResult[x][y] = Math.atan2(gy[x][y], gx[x][y]); //
+                angleResult[x][y] = Math.atan2(gy[x][y], gx[x][y]); //rad
             }
         }
         return angleResult;

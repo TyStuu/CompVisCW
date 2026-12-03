@@ -3,7 +3,8 @@ import java.util.*;
 
 public class Task1{
 
-    public static double[][] sobelEdgeMag(ImagePPM image) //
+    public static double[][] sobelEdgeMag(ImagePPM image) //Sobel magnitude over pyramid
+                                                          // Max of rgb per level
     {
         int x, y, c;
         int width = image.width;
@@ -16,12 +17,12 @@ public class Task1{
         double[][] total = new double[width][height];
         boolean stop =  false;
 
-        for (c=0; c<3; c++) //
+        for (c=0; c<3; c++)
         {
             level[c] = isoChannel(image, c); // 
         }
             
-        while (!stop) // stoppign condition of
+        while (!stop) // one pass per level
         {
             maxLevel = sobelMag(level[0]);
             for (c=1; c<3; c++)
@@ -30,26 +31,26 @@ public class Task1{
                 for (x=0; x<maxLevel.length; x++){
                     for (y=0; y<maxLevel[0].length; y++)
                     {
-                        maxLevel[x][y] = Math.max(maxLevel[x][y], mag[x][y]); //
+                        maxLevel[x][y] = Math.max(maxLevel[x][y], mag[x][y]); //strongest of rgb
                     }
                 }
             }
 
             upsample = bilinear(maxLevel, width, height);
-            for (x=0; x<width; x++){ //
+            for (x=0; x<width; x++){
                 for (y=0; y<height; y++)
                 {
                     total[x][y] += upsample[x][y];    
                 }
             }
-            pLevels++; //
+            pLevels++;
 
-            if (Math.min(level[0].length / 2, level[0][0].length / 2) < 20){ //
+            if (Math.min(level[0].length / 2, level[0][0].length / 2) < 20){ //stop if nexrt level is under 20px
                 stop = true;
             }
             else{
                 for (c=0; c<3; c++){
-                    level[c] = imgHalve(level[c]); //
+                    level[c] = imgHalve(level[c]);
                 }
             }
         }
@@ -75,14 +76,14 @@ public class Task1{
                                                     // when given odd width or height, drops last col/row
     {
         int x,y;
-        int width = g.length / 2; //
+        int width = g.length / 2;
         int height = g[0].length / 2;
         double[][] halfResult = new double[width][height];
 
-        for (x=0; x<width; x++){ //
+        for (x=0; x<width; x++){ 
                 for (y=0; y<height; y++)
                 {
-                    halfResult[x][y] = (g[2*x][2*y] + g[2*x+1][2*y] + g[2*x][2*y+1] + g[2*x+1][2*y+1]) / 4; //   
+                    halfResult[x][y] = (g[2*x][2*y] + g[2*x+1][2*y] + g[2*x][2*y+1] + g[2*x+1][2*y+1]) / 4; // averaging a 2x2
                 }
             }
         return halfResult;
@@ -118,10 +119,10 @@ public class Task1{
         double u,v,a,b;
         double[][] bilResult = new double[nWidth][nHeight];
 
-        for (x=0; x<nWidth; x++){ //
+        for (x=0; x<nWidth; x++){ 
             for (y=0; y<nHeight; y++) 
             {
-                u = (x+0.5) * width/nWidth- 0.5; //
+                u = (x+0.5) * width/nWidth- 0.5; // pixel center mapped onto small img
                 v = (y+0.5) * height/nHeight- 0.5;
                 
                 if (u < 0){
@@ -152,7 +153,7 @@ public class Task1{
                 a = u-x0;
                 b = v-y0;
 
-                bilResult[x][y] = (1-a) * (1-b) * g[x0][y0] //
+                bilResult[x][y] = (1-a) * (1-b) * g[x0][y0] //weighted mix
                                 + a * (1-b) * g[x1][y0]
                                 + (1-a) * b * g[x0][y1]
                                 + a * b * g[x1][y1];
